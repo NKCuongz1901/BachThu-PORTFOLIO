@@ -19,7 +19,7 @@ import {
   Info,
   Sliders,
   CheckCircle,
-  HelpCircle
+  HelpCircle,
 } from "lucide-react";
 import { PORTFOLIO_DATA, Project } from "./data";
 import { ImagePlaceholder } from "./components/ImagePlaceholder";
@@ -37,7 +37,8 @@ export default function App() {
     "modal-event-viet-thuong-music-1": "/image/viet-thuong-youth-segment.png",
     "modal-social-viet-thuong-music-0": "/image/viet-thuong-swot.png",
     "modal-social-viet-thuong-music-1": "/image/viet-thuong-market-size.png",
-    "modal-social-viet-thuong-music-2": "/image/viet-thuong-consumer-trends.png",
+    "modal-social-viet-thuong-music-2":
+      "/image/viet-thuong-consumer-trends.png",
     "card-thumb-loreal": "/image/loreal-15th-anniversary.png",
     "modal-hero-loreal": "/image/loreal-15th-anniversary.png",
     "modal-event-loreal-0": "/image/loreal-sov-ranking.png",
@@ -47,12 +48,16 @@ export default function App() {
     "modal-event-vinamilk-1": "/image/vinamilk-content-direction.png",
     "modal-social-vinamilk-0": "/image/vinamilk-content-direction.png",
     "modal-social-vinamilk-1": "/image/vinamilk-content-direction.png",
-    "modal-social-vinamilk-2": "/image/vinamilk-content-direction.png"
+    "modal-social-vinamilk-2": "/image/vinamilk-content-direction.png",
   });
-  
+
   // State for targeting placeholders inside the Image Editor Studio
-  const [activePlaceholderId, setActivePlaceholderId] = useState<string | null>("hero-portrait");
-  const [activePlaceholderLabel, setActivePlaceholderLabel] = useState<string | null>("Insert Professional Portrait");
+  const [activePlaceholderId, setActivePlaceholderId] = useState<string | null>(
+    "hero-portrait",
+  );
+  const [activePlaceholderLabel, setActivePlaceholderLabel] = useState<
+    string | null
+  >("Insert Professional Portrait");
 
   // State for selected project details modal
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -66,11 +71,15 @@ export default function App() {
     const editorSection = document.getElementById("editor-studio-section");
     if (editorSection) {
       editorSection.scrollIntoView({ behavior: "smooth", block: "center" });
-      
+
       // Add temporary highlight glow to editor section
       editorSection.classList.add("ring-1", "ring-neutral-400", "scale-[1.01]");
       setTimeout(() => {
-        editorSection.classList.remove("ring-1", "ring-neutral-400", "scale-[1.01]");
+        editorSection.classList.remove(
+          "ring-1",
+          "ring-neutral-400",
+          "scale-[1.01]",
+        );
       }, 1000);
     }
   };
@@ -105,14 +114,13 @@ export default function App() {
       case "Community Growth":
         return <Globe className="w-4 h-4 text-white" />;
       case "Integrated Marketing":
-        default:
+      default:
         return <Layers className="w-4 h-4 text-white" />;
     }
   };
 
   return (
     <div className="min-h-screen bg-[#121212] text-[#F5F5F5] selection:bg-white selection:text-black">
-      
       {/* Dynamic Header */}
       <header className="sticky top-0 z-30 bg-[#121212]/80 backdrop-blur-md border-b border-neutral-900/60 py-4 px-6 md:px-12">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
@@ -157,7 +165,6 @@ export default function App() {
 
       {/* Main Container */}
       <main className="max-w-7xl mx-auto px-6 md:px-12 py-12 space-y-24 md:space-y-36">
-
         {/* 1. HERO SECTION (2 Columns Desktop, 1 Mobile) */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pt-6">
           <div className="lg:col-span-7 space-y-8">
@@ -166,10 +173,11 @@ export default function App() {
                 CREATIVE & MARKETING PORTFOLIO
               </span>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.1]">
-                HOME. I connect Business Objectives. Human Insight. Creative Ideas. Into campaigns people actually remember.
+                HOME. I connect Business Objectives. Human Insight. Creative
+                Ideas. Into campaigns people actually remember.
               </h1>
             </div>
-            
+
             <div className="flex flex-wrap items-center gap-4">
               <a
                 href="#work"
@@ -202,13 +210,13 @@ export default function App() {
           </div>
         </section>
 
-
         {/* 2. WHO I AM & PHILOSOPHY */}
         <section id="about" className="space-y-16 scroll-mt-24">
-          
           {/* Section Divider Header */}
           <div className="flex items-center gap-4">
-            <span className="text-xs font-mono text-neutral-500 tracking-widest uppercase">01 / WHO I AM</span>
+            <span className="text-xs font-mono text-neutral-500 tracking-widest uppercase">
+              01 / WHO I AM
+            </span>
             <div className="h-[1px] flex-1 bg-neutral-900" />
           </div>
 
@@ -240,7 +248,10 @@ export default function App() {
                 MY PLANNING PHILOSOPHY
               </h3>
               <p className="text-base sm:text-lg text-neutral-300 font-sans leading-relaxed">
-                "I enjoy solving business problems more than creating advertisements. For me, every campaign starts with understanding people before creating communication. That's why planning naturally became my career."
+                "I enjoy solving business problems more than creating
+                advertisements. For me, every campaign starts with understanding
+                people before creating communication. That's why planning
+                naturally became my career."
               </p>
             </div>
           </div>
@@ -248,8 +259,12 @@ export default function App() {
           {/* Planning Strategic Process */}
           <div className="space-y-8 pt-8">
             <div className="space-y-1">
-              <p className="text-xs font-mono text-neutral-500 uppercase tracking-widest">THE STRATEGIC MATRIX</p>
-              <h3 className="text-xl font-bold text-white tracking-tight">My Methodology</h3>
+              <p className="text-xs font-mono text-neutral-500 uppercase tracking-widest">
+                THE STRATEGIC MATRIX
+              </p>
+              <h3 className="text-xl font-bold text-white tracking-tight">
+                My Methodology
+              </h3>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
@@ -259,11 +274,16 @@ export default function App() {
                   className="bg-neutral-950/60 border border-neutral-900/60 rounded-xl p-5 hover:border-neutral-800 transition-all duration-300 group"
                 >
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-[10px] font-mono text-neutral-600 font-bold group-hover:text-neutral-400">0{index + 1}</span>
-                    <span className="text-[10px] font-mono text-neutral-500 uppercase">STEP</span>
+                    <span className="text-[10px] font-mono text-neutral-600 font-bold group-hover:text-neutral-400">
+                      0{index + 1}
+                    </span>
+                    <span className="text-[10px] font-mono text-neutral-500 uppercase">
+                      STEP
+                    </span>
                   </div>
                   <h4 className="text-sm font-bold text-white tracking-tight mb-2 flex items-center gap-1">
-                    {p.step} <ChevronRight className="w-3 h-3 text-neutral-600 group-hover:translate-x-1 transition-transform" />
+                    {p.step}{" "}
+                    <ChevronRight className="w-3 h-3 text-neutral-600 group-hover:translate-x-1 transition-transform" />
                   </h4>
                   <p className="text-[11px] text-neutral-400 leading-relaxed font-sans">
                     {p.desc}
@@ -274,18 +294,23 @@ export default function App() {
           </div>
         </section>
 
-
         {/* 3. WHAT I DO */}
         <section className="space-y-16">
           <div className="flex items-center gap-4">
-            <span className="text-xs font-mono text-neutral-500 tracking-widest uppercase">02 / EXPERTISE</span>
+            <span className="text-xs font-mono text-neutral-500 tracking-widest uppercase">
+              02 / EXPERTISE
+            </span>
             <div className="h-[1px] flex-1 bg-neutral-900" />
           </div>
 
           <div className="space-y-4">
             <div>
-              <p className="text-xs font-mono text-neutral-500 uppercase tracking-widest">TACTICAL MATRIX</p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">What I Do</h2>
+              <p className="text-xs font-mono text-neutral-500 uppercase tracking-widest">
+                TACTICAL MATRIX
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                What I Do
+              </h2>
             </div>
 
             {/* Grid Layout of Minimal Cards */}
@@ -299,8 +324,12 @@ export default function App() {
                     {getIconForWhatIDo(item.title)}
                   </div>
                   <div className="space-y-1">
-                    <h3 className="text-sm font-bold text-white tracking-tight">{item.title}</h3>
-                    <p className="text-[11px] text-neutral-500 leading-relaxed font-sans">{item.desc}</p>
+                    <h3 className="text-sm font-bold text-white tracking-tight">
+                      {item.title}
+                    </h3>
+                    <p className="text-[11px] text-neutral-500 leading-relaxed font-sans">
+                      {item.desc}
+                    </p>
                   </div>
                 </div>
               ))}
@@ -308,22 +337,28 @@ export default function App() {
           </div>
         </section>
 
-
         {/* 4. SELECTED WORK (Interactive Cards) */}
         <section id="work" className="space-y-16 scroll-mt-24">
           <div className="flex items-center gap-4">
-            <span className="text-xs font-mono text-neutral-500 tracking-widest uppercase">03 / CASE STUDY</span>
+            <span className="text-xs font-mono text-neutral-500 tracking-widest uppercase">
+              03 / CASE STUDY
+            </span>
             <div className="h-[1px] flex-1 bg-neutral-900" />
           </div>
 
           <div className="space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
-                <p className="text-xs font-mono text-neutral-500 uppercase tracking-widest">SELECTED WORK</p>
-                <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Enterprise Campaigns</h2>
+                <p className="text-xs font-mono text-neutral-500 uppercase tracking-widest">
+                  SELECTED WORK
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                  Enterprise Campaigns
+                </h2>
               </div>
               <p className="text-xs text-neutral-400 font-mono italic max-w-sm">
-                *Click any campaign card to explore strategy splits, local insights, logos, and customize visuals.
+                *Click any campaign card to explore strategy splits, local
+                insights, logos, and customize visuals.
               </p>
             </div>
 
@@ -354,8 +389,12 @@ export default function App() {
                   <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                     <div className="space-y-2">
                       <div className="flex justify-between items-center">
-                        <span className="text-[10px] font-mono tracking-wider text-neutral-500 uppercase">{project.role}</span>
-                        <span className="text-[10px] font-mono text-neutral-600 font-semibold">{project.brand}</span>
+                        <span className="text-[10px] font-mono tracking-wider text-neutral-500 uppercase">
+                          {project.role}
+                        </span>
+                        <span className="text-[10px] font-mono text-neutral-600 font-semibold">
+                          {project.brand}
+                        </span>
                       </div>
                       <h3 className="text-lg font-bold text-white tracking-tight group-hover:text-neutral-200 transition-colors">
                         {project.title}
@@ -376,18 +415,23 @@ export default function App() {
           </div>
         </section>
 
-
         {/* 5. FREELANCE & SIDE PROJECTS */}
         <section id="freelance" className="space-y-16 scroll-mt-24">
           <div className="flex items-center gap-4">
-            <span className="text-xs font-mono text-neutral-500 tracking-widest uppercase">04 / SIDE PROJECTS</span>
+            <span className="text-xs font-mono text-neutral-500 tracking-widest uppercase">
+              04 / SIDE PROJECTS
+            </span>
             <div className="h-[1px] flex-1 bg-neutral-900" />
           </div>
 
           <div className="space-y-8">
             <div>
-              <p className="text-xs font-mono text-neutral-500 uppercase tracking-widest font-bold">FREELANCE & BOOTSTRAPS</p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Independent Activations</h2>
+              <p className="text-xs font-mono text-neutral-500 uppercase tracking-widest font-bold">
+                FREELANCE & BOOTSTRAPS
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                Independent Activations
+              </h2>
             </div>
 
             {/* Grid Layout of side projects */}
@@ -399,8 +443,12 @@ export default function App() {
                 >
                   <div className="flex justify-between items-start gap-4">
                     <div className="space-y-1">
-                      <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-500">INDEPENDENT PROJECT</span>
-                      <h3 className="text-xl font-bold text-white tracking-tight">{proj.title}</h3>
+                      <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-500">
+                        INDEPENDENT PROJECT
+                      </span>
+                      <h3 className="text-xl font-bold text-white tracking-tight">
+                        {proj.title}
+                      </h3>
                     </div>
                   </div>
 
@@ -410,7 +458,9 @@ export default function App() {
 
                   {/* Outcome with numbers highlighted */}
                   <div className="bg-neutral-900/60 border border-neutral-800/80 rounded-xl p-4">
-                    <span className="text-[9px] font-mono tracking-widest text-neutral-500 uppercase">Campaign Outcome</span>
+                    <span className="text-[9px] font-mono tracking-widest text-neutral-500 uppercase">
+                      Campaign Outcome
+                    </span>
                     <p className="text-xs text-white font-medium mt-1 leading-relaxed font-mono">
                       {/* Splitting numbers and highlighting them */}
                       {proj.outcome}
@@ -418,6 +468,7 @@ export default function App() {
                   </div>
 
                   {/* 2-3 Prominent Placeholders */}
+                  {/*
                   <div className="space-y-2">
                     <p className="text-[9px] font-mono uppercase text-neutral-500 tracking-widest">Independent Assets & BTS</p>
                     <div className="grid grid-cols-3 gap-2">
@@ -434,25 +485,30 @@ export default function App() {
                       ))}
                     </div>
                   </div>
-
+                  */}
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-
         {/* 6. IMPACT & NUMBERS (Animated counters) */}
         <section className="space-y-12">
           <div className="flex items-center gap-4">
-            <span className="text-xs font-mono text-neutral-500 tracking-widest uppercase">05 / IMPACT</span>
+            <span className="text-xs font-mono text-neutral-500 tracking-widest uppercase">
+              05 / IMPACT
+            </span>
             <div className="h-[1px] flex-1 bg-neutral-900" />
           </div>
 
           <div className="space-y-4">
             <div>
-              <p className="text-xs font-mono text-neutral-500 uppercase tracking-widest">CUMULATIVE PERFORMANCE</p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">By The Numbers</h2>
+              <p className="text-xs font-mono text-neutral-500 uppercase tracking-widest">
+                CUMULATIVE PERFORMANCE
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                By The Numbers
+              </h2>
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
@@ -473,22 +529,26 @@ export default function App() {
           </div>
         </section>
 
-
         {/* 7. SKILLS & TOOLS */}
         <section className="space-y-12">
           <div className="flex items-center gap-4">
-            <span className="text-xs font-mono text-neutral-500 tracking-widest uppercase">06 / TOOLKIT</span>
+            <span className="text-xs font-mono text-neutral-500 tracking-widest uppercase">
+              06 / TOOLKIT
+            </span>
             <div className="h-[1px] flex-1 bg-neutral-900" />
           </div>
 
           <div className="space-y-6">
             <div>
-              <p className="text-xs font-mono text-neutral-500 uppercase tracking-widest">CAPABILITIES</p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Methodological Framework</h2>
+              <p className="text-xs font-mono text-neutral-500 uppercase tracking-widest">
+                CAPABILITIES
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                Methodological Framework
+              </h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              
               {/* Strategic */}
               <div className="bg-neutral-950/20 border border-neutral-900 rounded-2xl p-6 space-y-4">
                 <h3 className="text-xs font-mono text-white tracking-widest uppercase font-bold border-b border-neutral-950 pb-2">
@@ -496,7 +556,10 @@ export default function App() {
                 </h3>
                 <div className="flex flex-wrap gap-1.5">
                   {PORTFOLIO_DATA.skillsAndTools.strategic.map((skill, idx) => (
-                    <span key={idx} className="px-2 py-1 bg-neutral-900 border border-neutral-800/60 rounded text-[10px] font-mono text-neutral-300">
+                    <span
+                      key={idx}
+                      className="px-2 py-1 bg-neutral-900 border border-neutral-800/60 rounded text-[10px] font-mono text-neutral-300"
+                    >
                       {skill}
                     </span>
                   ))}
@@ -510,7 +573,10 @@ export default function App() {
                 </h3>
                 <div className="flex flex-wrap gap-1.5">
                   {PORTFOLIO_DATA.skillsAndTools.marketing.map((skill, idx) => (
-                    <span key={idx} className="px-2 py-1 bg-neutral-900 border border-neutral-800/60 rounded text-[10px] font-mono text-neutral-300">
+                    <span
+                      key={idx}
+                      className="px-2 py-1 bg-neutral-900 border border-neutral-800/60 rounded text-[10px] font-mono text-neutral-300"
+                    >
                       {skill}
                     </span>
                   ))}
@@ -524,7 +590,10 @@ export default function App() {
                 </h3>
                 <div className="flex flex-wrap gap-1.5">
                   {PORTFOLIO_DATA.skillsAndTools.creative.map((skill, idx) => (
-                    <span key={idx} className="px-2 py-1 bg-neutral-900 border border-neutral-800/60 rounded text-[10px] font-mono text-neutral-300">
+                    <span
+                      key={idx}
+                      className="px-2 py-1 bg-neutral-900 border border-neutral-800/60 rounded text-[10px] font-mono text-neutral-300"
+                    >
                       {skill}
                     </span>
                   ))}
@@ -538,22 +607,25 @@ export default function App() {
                 </h3>
                 <div className="flex flex-wrap gap-1.5">
                   {PORTFOLIO_DATA.skillsAndTools.ai.map((skill, idx) => (
-                    <span key={idx} className="px-2 py-1 bg-neutral-900 border border-neutral-800/60 rounded text-[10px] font-mono text-neutral-300">
+                    <span
+                      key={idx}
+                      className="px-2 py-1 bg-neutral-900 border border-neutral-800/60 rounded text-[10px] font-mono text-neutral-300"
+                    >
                       {skill}
                     </span>
                   ))}
                 </div>
               </div>
-
             </div>
           </div>
         </section>
 
-
         {/* 8. CORE FEATURE: IMAGE EDITOR STUDIO (INTEGRATED) */}
         <section id="editor-studio-section" className="scroll-mt-24">
           <div className="flex items-center gap-4 mb-12">
-            <span className="text-xs font-mono text-neutral-500 tracking-widest uppercase">07 / PLAYGROUND</span>
+            <span className="text-xs font-mono text-neutral-500 tracking-widest uppercase">
+              07 / PLAYGROUND
+            </span>
             <div className="h-[1px] flex-1 bg-neutral-900" />
           </div>
 
@@ -561,13 +633,19 @@ export default function App() {
             activePlaceholderId={activePlaceholderId}
             activePlaceholderLabel={activePlaceholderLabel}
             onApplyImage={handleApplyImage}
-            initialImage={activePlaceholderId ? customImages[activePlaceholderId] : undefined}
+            initialImage={
+              activePlaceholderId
+                ? customImages[activePlaceholderId]
+                : undefined
+            }
           />
         </section>
 
-
         {/* 9. CONTACT / FOOTER */}
-        <section id="contact" className="space-y-16 pt-12 pb-6 border-t border-neutral-900 scroll-mt-24">
+        <section
+          id="contact"
+          className="space-y-16 pt-12 pb-6 border-t border-neutral-900 scroll-mt-24"
+        >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-7 space-y-6">
               <span className="text-xs font-mono tracking-widest uppercase text-neutral-500">
@@ -577,7 +655,8 @@ export default function App() {
                 LET'S BUILD SOMETHING TOGETHER
               </h2>
               <p className="text-sm sm:text-base text-neutral-400 max-w-xl leading-relaxed">
-                "Let's build something meaningful. I'm always excited to discuss brands, people, and ideas."
+                "Let's build something meaningful. I'm always excited to discuss
+                brands, people, and ideas."
               </p>
             </div>
 
@@ -595,8 +674,12 @@ export default function App() {
                   <div className="flex items-center gap-3">
                     <Mail className="w-4 h-4 text-neutral-400 group-hover:text-white transition-colors" />
                     <div>
-                      <span className="block text-[9px] font-mono text-neutral-500 uppercase tracking-wider">EMAIL DIRECT</span>
-                      <span className="text-xs font-semibold text-white">bachthu.workspace@gmail.com</span>
+                      <span className="block text-[9px] font-mono text-neutral-500 uppercase tracking-wider">
+                        EMAIL DIRECT
+                      </span>
+                      <span className="text-xs font-semibold text-white">
+                        bachthu.workspace@gmail.com
+                      </span>
                     </div>
                   </div>
                   <ChevronRight className="w-4 h-4 text-neutral-600 group-hover:translate-x-1 transition-transform" />
@@ -612,8 +695,12 @@ export default function App() {
                   <div className="flex items-center gap-3">
                     <Linkedin className="w-4 h-4 text-neutral-400 group-hover:text-white transition-colors" />
                     <div>
-                      <span className="block text-[9px] font-mono text-neutral-500 uppercase tracking-wider">LINKEDIN CONNECTION</span>
-                      <span className="text-xs font-semibold text-white">Bạch Thư</span>
+                      <span className="block text-[9px] font-mono text-neutral-500 uppercase tracking-wider">
+                        LINKEDIN CONNECTION
+                      </span>
+                      <span className="text-xs font-semibold text-white">
+                        Bạch Thư
+                      </span>
                     </div>
                   </div>
                   <ChevronRight className="w-4 h-4 text-neutral-600 group-hover:translate-x-1 transition-transform" />
@@ -627,8 +714,12 @@ export default function App() {
                   <div className="flex items-center gap-3">
                     <FileDown className="w-4 h-4 text-black" />
                     <div>
-                      <span className="block text-[9px] font-mono text-neutral-600 uppercase tracking-wider">REQUEST CURRICULUM</span>
-                      <span className="text-xs font-bold uppercase tracking-wide">Request Strategic CV</span>
+                      <span className="block text-[9px] font-mono text-neutral-600 uppercase tracking-wider">
+                        REQUEST CURRICULUM
+                      </span>
+                      <span className="text-xs font-bold uppercase tracking-wide">
+                        Request Strategic CV
+                      </span>
                     </div>
                   </div>
                   <ChevronRight className="w-4 h-4 text-neutral-800 group-hover:translate-x-1 transition-transform" />
@@ -639,14 +730,14 @@ export default function App() {
 
           <div className="pt-12 border-t border-neutral-900/80 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-[10px] font-mono text-neutral-600 uppercase tracking-wider">
-              © 2026 BẠCH THƯ. All Portfolio Copy, Case Insights and Methodologies Persisted.
+              © 2026 BẠCH THƯ. All Portfolio Copy, Case Insights and
+              Methodologies Persisted.
             </p>
             <p className="text-[10px] font-mono text-neutral-500 uppercase tracking-wider">
               Designed in Dark Luxury Minimalist Aesthetics.
             </p>
           </div>
         </section>
-
       </main>
 
       {/* 10. MULTI-TURN CHATBOT COMPONENT (Representation of Bạch Thư) */}
@@ -662,7 +753,6 @@ export default function App() {
           onPlaceholderClick={handlePlaceholderClick}
         />
       )}
-
     </div>
   );
 }
