@@ -192,14 +192,26 @@ export const PortfolioModal: React.FC<PortfolioModalProps> = ({
             </div>
 
             {/* Impact */}
-            <div className="bg-neutral-900/50 border border-neutral-800/80 rounded-xl p-4 space-y-2">
+            <div className="space-y-3">
               <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-neutral-400">
                 <CheckCircle2 className="w-3.5 h-3.5 text-neutral-400" />
                 <span>Campaign Outcome</span>
               </div>
-              <p className="text-sm font-semibold text-white tracking-wide">
-                {project.impact}
-              </p>
+              <div className="grid grid-cols-2 gap-2">
+                {project.impact.map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="bg-neutral-900/50 border border-neutral-800/80 rounded-xl p-3 text-center flex flex-col justify-center items-center hover:border-neutral-700 transition-colors"
+                  >
+                    <span className="text-lg sm:text-xl font-bold text-white tracking-tight font-mono">
+                      {item.count}
+                    </span>
+                    <span className="text-[9px] text-neutral-500 font-mono uppercase tracking-wider mt-1 leading-snug">
+                      {item.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
