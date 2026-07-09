@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Creative \u0026 Marketing Portfolio",
+  "description": "A luxury minimalist web portfolio and interactive image editor studio for a creative and marketing professional.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
